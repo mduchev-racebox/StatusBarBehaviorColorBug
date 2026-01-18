@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:statusBarColorDemo="clr-namespace:StatusBarColorDemo"
+             x:Class="StatusBarColorDemo.MainPage"
+             x:Name="Page"
+             x:DataType="statusBarColorDemo:MainPageViewModel">
+
+    <Page.Behaviors>
+        <toolkit:StatusBarBehavior
+            BindingContext="{Binding Path=BindingContext, Source={x:Reference Page}, x:DataType=ContentPage}"
+            StatusBarColor="{Binding StatusBarColor}"
+            StatusBarStyle="{Binding StatusBarStyle}" />
+    </Page.Behaviors>
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Button
+                Text="Change status bar color"
+                Command="{Binding UpdateStatusBarCommand}"
+                VerticalOptions="Center"
+                HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
